@@ -1,0 +1,71 @@
+esmini GIT REV: v3.2.1-0-17ebfcd4
+esmini GIT TAG: v3.2.1
+esmini GIT BRANCH: tags/v3.2.1^0
+esmini BUILD VERSION: 6237
+[] [info] Loaded .\xosc\s05_salida_de_via_interurbana_esmini.xosc
+[2026-07-10 10:11:30]
+[] [info] Player options: --osc .\xosc\s05_salida_de_via_interurbana_esmini.xosc --camera_mode orbit --ground_plane auto --info_text 1 --logfile_path log.txt --log_level info --pause --text_scale 1.0 --traj_filter 0.1 --light_mode auto 
+[] [info] No fixed timestep specified - running in realtime speed
+[] [info] Generated seed 906039585
+[] [info] Loading xosc/s05_salida_de_via_interurbana_esmini.xosc (v1.0)
+[] [info] 0 variables
+[] [info] Loaded OpenDRIVE: xodr/synergies_interurban_curve.xodr
+[] [info] Non zero vehicle rear axle x offset: 1.40 found for mercedes_sprinter. Shift 3D model and adjust axles and bounding box accordingly.
+[] [info] Assigned 3D model C:/esmini/resources/models/car_white.osgb to vehicle mercedes_sprinter
+[] [info] Add and deactivate new object "EgoVehicle" (id 0)
+[] [info] 11 parameters:
+[] [info]    post_conflict_behavior = freeze_before_vehicle_goes_too_far_offroad
+[] [info]    freeze_time_s = 3.50
+[] [info]    road_network_variant = synergies_interurban_curve.xodr
+[] [info]    variant_note = curve_to_left_and_vehicle_on_right_lane
+[] [info]    mirror_axis_x = 310.75
+[] [info]    target_speed_kmh = 92
+[] [info]    source_carla_map = Town04_Opt
+[] [info]    meta_accident_summary = Interurban run-off-road due to excessive speed or insufficient lateral control in curve.
+[] [info]    meta_accident_type = run_off_road_interurban_curve
+[] [info]    meta_scenario_slug = s05_salida_de_via_interurbana
+[] [info]    meta_scenario_id = S05
+[0.000] [info] Window created at 60,60 with size 1200,700
+[0.000] [info] Generating a simplistic 3D model of the road network
+[0.000] [info] Name: EgoVehicle
+[0.000] [info] Init EgoVehicle TeleportAction initState -> startTransition -> runningState
+[0.000] [info] Starting teleport Action
+[0.000] [info] EgoVehicle New position:
+[0.000] [info] Pos(312.50, -116.60, 0.00) Rot(1.63, 0.00, 0.00) roadId 1 laneId -1 s 9.98 offset -0.89 t -2.64
+[0.000] [info] Init EgoVehicle LongitudinalAction initState -> startTransition -> runningState
+[0.000] [info] storyBoard initState -> startTransition -> runningState
+[0.000] [info] s05_salida_de_via_interurbana_story initState -> startTransition -> runningState
+[0.000] [info] s05_salida_de_via_interurbana_act initState -> initToStandbyTransition -> standbyState
+[0.000] [info] Init EgoVehicle TeleportAction runningState -> endTransition -> completeState
+[0.000] [info] Init EgoVehicle LongitudinalAction runningState -> endTransition -> completeState
+[0.008] [info] s05_salida_de_via_interurbana_act_start: true, delay: 0.00, 0.0084 > 0.0000, edge: rising
+[0.008] [info] Trigger /------------------------------------------------
+[0.008] [info] Group 0:
+[0.008] [info] s05_salida_de_via_interurbana_act_start: true
+[0.008] [info] Trigger  ------------------------------------------------/
+[0.008] [info] s05_salida_de_via_interurbana_act standbyState -> startTransition -> runningState
+[0.008] [info] ego_run_off_road_curve_group initState -> startTransition -> runningState
+[0.008] [info] ego_run_off_road_curve_maneuver initState -> startTransition -> runningState
+[0.008] [info] ego_run_off_road_curve_event initState -> initToStandbyTransition -> standbyState
+[0.104] [info] ego_run_off_road_curve_start: true, delay: 0.00, 0.1043 > 0.1000, edge: rising
+[0.104] [info] Trigger /------------------------------------------------
+[0.104] [info] Group 0:
+[0.104] [info] ego_run_off_road_curve_start: true
+[0.104] [info] Trigger  ------------------------------------------------/
+[0.104] [info] ego_run_off_road_curve_event standbyState -> startTransition -> runningState
+[0.104] [info] ego_run_off_road_curve_follow_trajectory initState -> startTransition -> runningState
+[8.004] [info] s05_salida_de_via_interurbana_stop: true, delay: 0.00, 8.0044 > 8.0000, edge: rising
+[8.004] [info] Trigger /------------------------------------------------
+[8.004] [info] Group 0:
+[8.004] [info] s05_salida_de_via_interurbana_stop: true
+[8.004] [info] Trigger  ------------------------------------------------/
+[8.004] [info] ego_run_off_road_curve_follow_trajectory runningState -> stopTransition -> completeState
+[8.004] [info] ego_run_off_road_curve_event complete after 1 execution
+[8.004] [info] ego_run_off_road_curve_event runningState -> endTransition -> completeState
+[8.004] [info] ego_run_off_road_curve_maneuver runningState -> endTransition -> completeState
+[8.004] [info] ego_run_off_road_curve_group complete after 1 execution
+[8.004] [info] ego_run_off_road_curve_group runningState -> endTransition -> completeState
+[8.004] [info] s05_salida_de_via_interurbana_act runningState -> endTransition -> completeState
+[8.004] [info] s05_salida_de_via_interurbana_story runningState -> endTransition -> completeState
+[8.004] [info] storyBoard runningState -> stopTransition -> completeState
+[8.004] [info] Closing

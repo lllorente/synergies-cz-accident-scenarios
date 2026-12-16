@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='utf-8'?>
+<OpenSCENARIO>
+  <FileHeader revMajor="1" revMinor="0" date="2026-07-09T11:41:39" description="S05 Salida de via interurbana" author="Centro Zaragoza / SYNERGIES" />
+
+  <ParameterDeclarations>
+    <ParameterDeclaration name="meta_scenario_id" parameterType="string" value="S05" />
+    <ParameterDeclaration name="meta_scenario_slug" parameterType="string" value="s05_salida_de_via_interurbana" />
+    <ParameterDeclaration name="meta_accident_type" parameterType="string" value="run_off_road_interurban_curve" />
+    <ParameterDeclaration name="meta_accident_summary" parameterType="string" value="Interurban run-off-road due to excessive speed or insufficient lateral control in curve." />
+    <ParameterDeclaration name="source_carla_map" parameterType="string" value="Town04_Opt" />
+    <ParameterDeclaration name="target_speed_kmh" parameterType="double" value="92" />
+  <ParameterDeclaration name="mirror_axis_x" parameterType="double" value="310.75" /><ParameterDeclaration name="variant_note" parameterType="string" value="curve_to_left_and_vehicle_on_right_lane" /><ParameterDeclaration name="road_network_variant" parameterType="string" value="synergies_interurban_curve.xodr" />
+  <ParameterDeclaration name="freeze_time_s" parameterType="double" value="3.50" />
+  <ParameterDeclaration name="post_conflict_behavior" parameterType="string" value="freeze_before_vehicle_goes_too_far_offroad" /></ParameterDeclarations>
+
+  <CatalogLocations />
+
+  <RoadNetwork>
+    <LogicFile filepath="../xodr/synergies_interurban_curve.xodr" />
+  </RoadNetwork>
+
+  <Entities>
+
+      <ScenarioObject name="EgoVehicle">
+        <Vehicle name="mercedes_sprinter" vehicleCategory="van">
+          <ParameterDeclarations />
+          <Properties />
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9" />
+            <Dimensions width="2.0" length="4.5" height="1.7" />
+          </BoundingBox>
+          <Performance maxSpeed="70.0" maxAcceleration="8.0" maxDeceleration="10.0" />
+          <Axles>
+            <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3" />
+            <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3" />
+          </Axles>
+        </Vehicle>
+      </ScenarioObject>
+  </Entities>
+
+  <Storyboard>
+    <Init>
+      <Actions>
+
+        <Private entityRef="EgoVehicle">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <WorldPosition x="312.500" y="-116.600" z="0.0" h="1.630137521362704" />
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+          <PrivateAction>
+            <LongitudinalAction>
+              <SpeedAction>
+                <SpeedActionDynamics dynamicsShape="step" value="0.0" dynamicsDimension="time" />
+                <SpeedActionTarget>
+                  <AbsoluteTargetSpeed value="25.6" />
+                </SpeedActionTarget>
+              </SpeedAction>
+            </LongitudinalAction>
+          </PrivateAction>
+        </Private>
+      </Actions>
+    </Init>
+
+    <Story name="s05_salida_de_via_interurbana_story">
+      <Act name="s05_salida_de_via_interurbana_act">
+
+        <ManeuverGroup maximumExecutionCount="1" name="ego_run_off_road_curve_group">
+          <Actors selectTriggeringEntities="false">
+            <EntityRef entityRef="EgoVehicle" />
+          </Actors>
+          <Maneuver name="ego_run_off_road_curve_maneuver">
+            <Event name="ego_run_off_road_curve_event" priority="overwrite" maximumExecutionCount="1">
+              <Action name="ego_run_off_road_curve_follow_trajectory">
+                <PrivateAction>
+                  <RoutingAction>
+                    <FollowTrajectoryAction>
+                      <Trajectory closed="false" name="ego_run_off_road_curve_trajectory">
+                        <ParameterDeclarations />
+                        <Shape>
+                          <Polyline>
+                    <Vertex time="0.00">
+                      <Position>
+                        <WorldPosition x="312.500" y="-116.600" z="0.0" h="1.630137521362704" />
+                      </Position>
+                    </Vertex>
+                    <Vertex time="1.20">
+                      <Position>
+                        <WorldPosition x="311.800" y="-103.000" z="0.0" h="1.630137521362704" />
+                      </Position>
+                    </Vertex>
+                    <Vertex time="2.40">
+                      <Position>
+                        <WorldPosition x="311.300" y="-91.000" z="0.0" h="1.780235837034216" />
+                      </Position>
+                    </Vertex>
+                    <Vertex time="3.50">
+                      <Position>
+                        <WorldPosition x="313.000" y="-80.000" z="0.0" h="1.780235837034216" />
+                      </Position>
+                    </Vertex>
+                    <!-- Freeze before the vehicle goes too far off-road. -->
+                    <Vertex time="8.00">
+                      <Position>
+                        <WorldPosition x="313.000" y="-80.000" z="0.0" h="1.780235837034216" />
+                      </Position>
+                    </Vertex>
+                          </Polyline>
+                        </Shape>
+                      </Trajectory>
+                      <TimeReference>
+                        <Timing domainAbsoluteRelative="relative" offset="0.0" scale="1.0" />
+                      </TimeReference>
+                      <TrajectoryFollowingMode followingMode="position" />
+                    </FollowTrajectoryAction>
+                  </RoutingAction>
+                </PrivateAction>
+              </Action>
+              <StartTrigger>
+                <ConditionGroup>
+                  <Condition name="ego_run_off_road_curve_start" delay="0.0" conditionEdge="rising">
+                    <ByValueCondition>
+                      <SimulationTimeCondition value="0.1" rule="greaterThan" />
+                    </ByValueCondition>
+                  </Condition>
+                </ConditionGroup>
+              </StartTrigger>
+            </Event>
+          </Maneuver>
+        </ManeuverGroup>
+        <StartTrigger>
+          <ConditionGroup>
+            <Condition name="s05_salida_de_via_interurbana_act_start" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="0.0" rule="greaterThan" />
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StartTrigger>
+        <StopTrigger>
+          <ConditionGroup>
+            <Condition name="s05_salida_de_via_interurbana_act_stop" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="8.0" rule="greaterThan" />
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StopTrigger>
+      </Act>
+    </Story>
+
+    <StopTrigger>
+      <ConditionGroup>
+        <Condition name="s05_salida_de_via_interurbana_stop" delay="0.0" conditionEdge="rising">
+          <ByValueCondition>
+            <SimulationTimeCondition value="8.0" rule="greaterThan" />
+          </ByValueCondition>
+        </Condition>
+      </ConditionGroup>
+    </StopTrigger>
+  </Storyboard>
+</OpenSCENARIO>

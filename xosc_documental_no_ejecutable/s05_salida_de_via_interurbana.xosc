@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSCENARIO>
+  <FileHeader revMajor="1" revMinor="0" date="2026-07-09T03:02:49" description="Salida de vía interurbana por control lateral insuficiente en curva" author="Centro Zaragoza / SYNERGIES">
+    <Property name="scenario_id" value="S05"/>
+    <Property name="scenario_slug" value="s05_salida_de_via_interurbana"/>
+    <Property name="scenario_title" value="Salida de vía interurbana por control lateral insuficiente en curva"/>
+    <Property name="severity" value="Grave"/>
+    <Property name="accident_type" value="Run-off-road / salida de vía"/>
+    <Property name="road_environment" value="Interurbano"/>
+    <Property name="carla_map" value="Town04_Opt"/>
+    <Property name="accident_summary" value="Un vehículo circula por una carretera convencional interurbana y llega a una curva a velocidad inadecuada. El conductor o el sistema de control lateral no aplica suficiente giro para seguir el trazado. El vehículo subvira, se abre hacia el exterior y abandona la calzada, pudiendo impactar contra el entorno o quedar fuera de la vía."/>
+    <Property name="adas_relevance" value="ESC, lane_departure_warning, lane_keeping, curve_speed_warning, road_edge_detection"/>
+    <Property name="story_phases" value="EgoVehicle approaches a curve on an interurban conventional road. | The vehicle enters the curve at excessive or inappropriate speed. | The steering input is insufficient to follow the road curvature. | The vehicle opens its trajectory towards the outside of the curve. | The scenario ends when EgoVehicle is detected off-road or at the critical departure moment."/>
+    <Property name="success_criteria" value="EgoVehicle deviates from the lane centre beyond the off-road threshold. | The departure occurs on the outside of the curve. | The accident mechanism is excessive speed, low adherence or insufficient lateral control."/>
+    <Property name="road_context" value="interurban_conventional_road_curve"/>
+    <Property name="manual_start_x" value="311.043"/>
+    <Property name="manual_start_y" value="-116.736"/>
+    <Property name="manual_yaw_deg" value="86.631"/>
+    <Property name="camera_ref_x" value="312.512"/>
+    <Property name="camera_ref_y" value="-91.779"/>
+    <Property name="ego_lateral_offset_m" value="0.85"/>
+    <Property name="target_speed_kmh" value="92"/>
+    <Property name="straight_approach_time_s" value="1.05"/>
+    <Property name="curve_steer" value="-0.16"/>
+    <Property name="understeer_steer" value="-0.045"/>
+    <Property name="lateral_push_strength" value="1.55"/>
+    <Property name="primary_conflict" value="inadequate_speed_or_lateral_control_in_curve"/>
+  </FileHeader>
+
+  <ParameterDeclarations>
+    <ParameterDeclaration name="road_context" parameterType="string" value="interurban_conventional_road_curve"/>
+    <ParameterDeclaration name="manual_start_x" parameterType="string" value="311.043"/>
+    <ParameterDeclaration name="manual_start_y" parameterType="string" value="-116.736"/>
+    <ParameterDeclaration name="manual_yaw_deg" parameterType="string" value="86.631"/>
+    <ParameterDeclaration name="camera_ref_x" parameterType="string" value="312.512"/>
+    <ParameterDeclaration name="camera_ref_y" parameterType="string" value="-91.779"/>
+    <ParameterDeclaration name="ego_lateral_offset_m" parameterType="string" value="0.85"/>
+    <ParameterDeclaration name="target_speed_kmh" parameterType="string" value="92"/>
+    <ParameterDeclaration name="straight_approach_time_s" parameterType="string" value="1.05"/>
+    <ParameterDeclaration name="curve_steer" parameterType="string" value="-0.16"/>
+    <ParameterDeclaration name="understeer_steer" parameterType="string" value="-0.045"/>
+    <ParameterDeclaration name="lateral_push_strength" parameterType="string" value="1.55"/>
+    <ParameterDeclaration name="primary_conflict" parameterType="string" value="inadequate_speed_or_lateral_control_in_curve"/>
+  </ParameterDeclarations>
+
+  <CatalogLocations/>
+
+  <RoadNetwork>
+    <LogicFile filepath="Town04_Opt"/>
+  </RoadNetwork>
+
+  <Entities>
+      <ScenarioObject name="EgoVehicle">
+        <Vehicle name="vehicle.mercedes.sprinter" vehicleCategory="van">
+          <ParameterDeclarations/>
+          <Properties>
+            <Property name="carla_blueprint" value="vehicle.mercedes.sprinter"/>
+            <Property name="role_description" value="Vehículo que pierde trayectoria y sale de la vía."/>
+          </Properties>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="2.0" length="4.8" height="1.8"/>
+          </BoundingBox>
+          <Performance maxSpeed="69.44" maxAcceleration="8.0" maxDeceleration="10.0"/>
+          <Axles>
+            <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3"/>
+            <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3"/>
+          </Axles>
+        </Vehicle>
+      </ScenarioObject>
+  </Entities>
+
+  <Storyboard>
+    <Init>
+      <Actions>
+        <GlobalAction>
+          <EnvironmentAction>
+            <Environment name="s05_salida_de_via_interurbana_environment">
+              <TimeOfDay animation="false" dateTime="2026-07-09T03:02:49"/>
+              <Weather cloudState="free">
+                <Sun azimuth="0.0" elevation="1.0" intensity="1.0"/>
+                <Fog visualRange="100000.0"/>
+                <Precipitation precipitationType="dry" intensity="0.0"/>
+              </Weather>
+              <RoadCondition frictionScaleFactor="1.0"/>
+            </Environment>
+          </EnvironmentAction>
+        </GlobalAction>
+        <Private entityRef="EgoVehicle">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <WorldPosition x="0.0" y="0.0" z="0.0" h="0.0"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+        </Private>
+      </Actions>
+    </Init>
+
+    <Story name="s05_salida_de_via_interurbana_story">
+      <Act name="s05_salida_de_via_interurbana_act">
+        <ManeuverGroup maximumExecutionCount="1" name="s05_salida_de_via_interurbana_maneuver_group">
+          <Actors selectTriggeringEntities="false">
+            <EntityRef entityRef="EgoVehicle"/>
+          </Actors>
+          <Maneuver name="s05_salida_de_via_interurbana_maneuver">
+            <Event name="s05_salida_de_via_interurbana_event" priority="overwrite">
+              <Action name="s05_salida_de_via_interurbana_conceptual_action">
+                <UserDefinedAction>
+                  <CustomCommandAction type="scenario_description">
+                    EgoVehicle approaches a curve on an interurban conventional road. | The vehicle enters the curve at excessive or inappropriate speed. | The steering input is insufficient to follow the road curvature. | The vehicle opens its trajectory towards the outside of the curve. | The scenario ends when EgoVehicle is detected off-road or at the critical departure moment.
+                  </CustomCommandAction>
+                </UserDefinedAction>
+              </Action>
+              <StartTrigger>
+                <ConditionGroup>
+                  <Condition name="start_at_simulation_time_zero" delay="0.0" conditionEdge="rising">
+                    <ByValueCondition>
+                      <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+                    </ByValueCondition>
+                  </Condition>
+                </ConditionGroup>
+              </StartTrigger>
+            </Event>
+          </Maneuver>
+        </ManeuverGroup>
+        <StartTrigger>
+          <ConditionGroup>
+            <Condition name="act_start" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StartTrigger>
+        <StopTrigger>
+          <ConditionGroup>
+            <Condition name="act_stop_after_duration" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="12.0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StopTrigger>
+      </Act>
+    </Story>
+
+    <StopTrigger>
+      <ConditionGroup>
+        <Condition name="scenario_stop_after_duration" delay="0.0" conditionEdge="rising">
+          <ByValueCondition>
+            <SimulationTimeCondition value="12.0" rule="greaterThan"/>
+          </ByValueCondition>
+        </Condition>
+      </ConditionGroup>
+    </StopTrigger>
+  </Storyboard>
+</OpenSCENARIO>

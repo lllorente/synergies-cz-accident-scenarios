@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSCENARIO>
+  <FileHeader revMajor="1" revMinor="0" date="2026-07-10T07:33:22" description="S04 Frontal interurbana recta por adelantamiento con visibilidad reducida" author="Centro Zaragoza / SYNERGIES"/>
+
+  <ParameterDeclarations>
+    <ParameterDeclaration name="meta_scenario_id" parameterType="string" value="S04"/>
+    <ParameterDeclaration name="meta_scenario_slug" parameterType="string" value="s04_frontal_interurbana_recta"/>
+    <ParameterDeclaration name="meta_accident_type" parameterType="string" value="head_on_interurban_overtaking_straight_road"/>
+    <ParameterDeclaration name="meta_accident_summary" parameterType="string" value="Interurban head-on conflict on a straight road: ego vehicle overtakes a large lead vehicle with reduced visibility and encounters an oncoming vehicle in the opposite lane."/>
+    <ParameterDeclaration name="road_context" parameterType="string" value="interurban_two_lane_straight_road"/>
+    <ParameterDeclaration name="occlusion" parameterType="string" value="large_lead_vehicle_blocks_forward_visibility"/>
+    <ParameterDeclaration name="lead_vehicle_type" parameterType="string" value="large_van_or_bus"/>
+    <ParameterDeclaration name="ego_initial_lane" parameterType="string" value="right_lane"/>
+    <ParameterDeclaration name="ego_overtaking_lane" parameterType="string" value="left_opposite_lane"/>
+    <ParameterDeclaration name="oncoming_lane" parameterType="string" value="left_opposite_lane"/>
+    <ParameterDeclaration name="lead_speed_kmh" parameterType="double" value="45"/>
+    <ParameterDeclaration name="ego_overtake_speed_kmh" parameterType="double" value="72"/>
+    <ParameterDeclaration name="oncoming_speed_kmh" parameterType="double" value="60"/>
+    <ParameterDeclaration name="overtake_start_time_s" parameterType="double" value="1.20"/>
+    <ParameterDeclaration name="impact_time_s" parameterType="double" value="3.15"/>
+    <ParameterDeclaration name="post_conflict_behavior" parameterType="string" value="freeze_just_before_head_on_pass_through"/>
+    <ParameterDeclaration name="freeze_note" parameterType="string" value="front_contact_without_center_overlap"/>
+    <ParameterDeclaration name="road_network_file" parameterType="string" value="synergies_straight_road.xodr"/>
+  </ParameterDeclarations>
+
+  <CatalogLocations/>
+
+  <RoadNetwork>
+    <LogicFile filepath="../xodr/synergies_straight_road.xodr"/>
+  </RoadNetwork>
+
+  <Entities>
+    <ScenarioObject name="LeadVehicle">
+      <Vehicle name="large_occluding_van" vehicleCategory="van">
+        <ParameterDeclarations/>
+        <Properties>
+          <Property name="role_description" value="Large lead vehicle that blocks forward visibility for the ego vehicle."/>
+        </Properties>
+        <BoundingBox>
+          <Center x="0.0" y="0.0" z="1.2"/>
+          <Dimensions width="2.4" length="7.0" height="2.8"/>
+        </BoundingBox>
+        <Performance maxSpeed="55.0" maxAcceleration="4.0" maxDeceleration="8.0"/>
+        <Axles>
+          <FrontAxle maxSteering="0.45" wheelDiameter="0.8" trackWidth="2.0" positionX="2.2" positionZ="0.4"/>
+          <RearAxle maxSteering="0.0" wheelDiameter="0.8" trackWidth="2.0" positionX="-2.2" positionZ="0.4"/>
+        </Axles>
+      </Vehicle>
+    </ScenarioObject>
+
+    <ScenarioObject name="EgoVehicle">
+      <Vehicle name="ego_overtaking_vehicle" vehicleCategory="car">
+        <ParameterDeclarations/>
+        <Properties>
+          <Property name="role_description" value="Vehicle travelling behind the occluding lead vehicle and starting an unsafe overtaking manoeuvre."/>
+        </Properties>
+        <BoundingBox>
+          <Center x="0.0" y="0.0" z="0.9"/>
+          <Dimensions width="2.0" length="4.5" height="1.7"/>
+        </BoundingBox>
+        <Performance maxSpeed="70.0" maxAcceleration="8.0" maxDeceleration="10.0"/>
+        <Axles>
+          <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3"/>
+          <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3"/>
+        </Axles>
+      </Vehicle>
+    </ScenarioObject>
+
+    <ScenarioObject name="OncomingVehicle">
+      <Vehicle name="oncoming_vehicle" vehicleCategory="car">
+        <ParameterDeclarations/>
+        <Properties>
+          <Property name="role_description" value="Vehicle travelling in the opposite lane and approaching the ego vehicle head-on."/>
+        </Properties>
+        <BoundingBox>
+          <Center x="0.0" y="0.0" z="0.9"/>
+          <Dimensions width="2.0" length="4.5" height="1.7"/>
+        </BoundingBox>
+        <Performance maxSpeed="70.0" maxAcceleration="8.0" maxDeceleration="10.0"/>
+        <Axles>
+          <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3"/>
+          <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3"/>
+        </Axles>
+      </Vehicle>
+    </ScenarioObject>
+  </Entities>
+
+  <Storyboard>
+    <Init>
+      <Actions>
+        <Private entityRef="LeadVehicle">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <WorldPosition x="14.000" y="-1.750" z="0.0" h="0.0"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+          <PrivateAction>
+            <LongitudinalAction>
+              <SpeedAction>
+                <SpeedActionDynamics dynamicsShape="step" value="0.0" dynamicsDimension="time"/>
+                <SpeedActionTarget>
+                  <AbsoluteTargetSpeed value="12.5"/>
+                </SpeedActionTarget>
+              </SpeedAction>
+            </LongitudinalAction>
+          </PrivateAction>
+        </Private>
+
+        <Private entityRef="EgoVehicle">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <WorldPosition x="0.000" y="-1.750" z="0.0" h="0.0"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+          <PrivateAction>
+            <LongitudinalAction>
+              <SpeedAction>
+                <SpeedActionDynamics dynamicsShape="step" value="0.0" dynamicsDimension="time"/>
+                <SpeedActionTarget>
+                  <AbsoluteTargetSpeed value="20.0"/>
+                </SpeedActionTarget>
+              </SpeedAction>
+            </LongitudinalAction>
+          </PrivateAction>
+        </Private>
+
+        <Private entityRef="OncomingVehicle">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <WorldPosition x="78.000" y="1.750" z="0.0" h="3.141592653589793"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+          <PrivateAction>
+            <LongitudinalAction>
+              <SpeedAction>
+                <SpeedActionDynamics dynamicsShape="step" value="0.0" dynamicsDimension="time"/>
+                <SpeedActionTarget>
+                  <AbsoluteTargetSpeed value="16.7"/>
+                </SpeedActionTarget>
+              </SpeedAction>
+            </LongitudinalAction>
+          </PrivateAction>
+        </Private>
+      </Actions>
+    </Init>
+
+    <Story name="s04_frontal_interurbana_recta_story">
+      <Act name="s04_frontal_interurbana_recta_act">
+
+        <ManeuverGroup maximumExecutionCount="1" name="lead_vehicle_straight_group">
+          <Actors selectTriggeringEntities="false">
+            <EntityRef entityRef="LeadVehicle"/>
+          </Actors>
+          <Maneuver name="lead_vehicle_straight_maneuver">
+            <Event name="lead_vehicle_straight_event" priority="overwrite" maximumExecutionCount="1">
+              <Action name="lead_vehicle_straight_follow_trajectory">
+                <PrivateAction>
+                  <RoutingAction>
+                    <FollowTrajectoryAction>
+                      <Trajectory closed="false" name="lead_vehicle_straight_trajectory">
+                        <ParameterDeclarations/>
+                        <Shape>
+                          <Polyline>
+                            <Vertex time="0.00">
+                              <Position>
+                                <WorldPosition x="14.000" y="-1.750" z="0.0" h="0.0"/>
+                              </Position>
+                            </Vertex>
+                            <Vertex time="3.15">
+                              <Position>
+                                <WorldPosition x="35.750" y="-1.750" z="0.0" h="0.0"/>
+                              </Position>
+                            </Vertex>
+                            <Vertex time="8.00">
+                              <Position>
+                                <WorldPosition x="35.750" y="-1.750" z="0.0" h="0.0"/>
+                              </Position>
+                            </Vertex>
+                          </Polyline>
+                        </Shape>
+                      </Trajectory>
+                      <TimeReference>
+                        <Timing domainAbsoluteRelative="relative" offset="0.0" scale="1.0"/>
+                      </TimeReference>
+                      <TrajectoryFollowingMode followingMode="position"/>
+                    </FollowTrajectoryAction>
+                  </RoutingAction>
+                </PrivateAction>
+              </Action>
+              <StartTrigger>
+                <ConditionGroup>
+                  <Condition name="lead_vehicle_straight_start" delay="0.0" conditionEdge="rising">
+                    <ByValueCondition>
+                      <SimulationTimeCondition value="0.1" rule="greaterThan"/>
+                    </ByValueCondition>
+                  </Condition>
+                </ConditionGroup>
+              </StartTrigger>
+            </Event>
+          </Maneuver>
+        </ManeuverGroup>
+
+        <ManeuverGroup maximumExecutionCount="1" name="ego_overtakes_left_group">
+          <Actors selectTriggeringEntities="false">
+            <EntityRef entityRef="EgoVehicle"/>
+          </Actors>
+          <Maneuver name="ego_overtakes_left_maneuver">
+            <Event name="ego_overtakes_left_event" priority="overwrite" maximumExecutionCount="1">
+              <Action name="ego_overtakes_left_follow_trajectory">
+                <PrivateAction>
+                  <RoutingAction>
+                    <FollowTrajectoryAction>
+                      <Trajectory closed="false" name="ego_overtakes_left_trajectory">
+                        <ParameterDeclarations/>
+                        <Shape>
+                          <Polyline>
+                            <Vertex time="0.00">
+                              <Position>
+                                <WorldPosition x="0.000" y="-1.750" z="0.0" h="0.0"/>
+                              </Position>
+                            </Vertex>
+                            <Vertex time="1.20">
+                              <Position>
+                                <WorldPosition x="18.000" y="-1.750" z="0.0" h="0.0"/>
+                              </Position>
+                            </Vertex>
+                            <Vertex time="2.20">
+                              <Position>
+                                <WorldPosition x="26.000" y="1.750" z="0.0" h="0.20"/>
+                              </Position>
+                            </Vertex>
+                            <Vertex time="3.20">
+                              <Position>
+                                <WorldPosition x="32.000" y="1.750" z="0.0" h="0.0"/>
+                              </Position>
+                            </Vertex>
+                            <Vertex time="3.15">
+                              <Position>
+                                <WorldPosition x="31.800" y="1.750" z="0.0" h="0.0"/>
+                              </Position>
+                            </Vertex>
+                            <!-- Freeze just before pass-through: front-to-front contact without centre overlap. -->
+                            <Vertex time="8.00">
+                              <Position>
+                                <WorldPosition x="31.800" y="1.750" z="0.0" h="0.0"/>
+                              </Position>
+                            </Vertex>
+                          </Polyline>
+                        </Shape>
+                      </Trajectory>
+                      <TimeReference>
+                        <Timing domainAbsoluteRelative="relative" offset="0.0" scale="1.0"/>
+                      </TimeReference>
+                      <TrajectoryFollowingMode followingMode="position"/>
+                    </FollowTrajectoryAction>
+                  </RoutingAction>
+                </PrivateAction>
+              </Action>
+              <StartTrigger>
+                <ConditionGroup>
+                  <Condition name="ego_overtakes_left_start" delay="0.0" conditionEdge="rising">
+                    <ByValueCondition>
+                      <SimulationTimeCondition value="0.1" rule="greaterThan"/>
+                    </ByValueCondition>
+                  </Condition>
+                </ConditionGroup>
+              </StartTrigger>
+            </Event>
+          </Maneuver>
+        </ManeuverGroup>
+
+        <ManeuverGroup maximumExecutionCount="1" name="oncoming_vehicle_group">
+          <Actors selectTriggeringEntities="false">
+            <EntityRef entityRef="OncomingVehicle"/>
+          </Actors>
+          <Maneuver name="oncoming_vehicle_maneuver">
+            <Event name="oncoming_vehicle_event" priority="overwrite" maximumExecutionCount="1">
+              <Action name="oncoming_vehicle_follow_trajectory">
+                <PrivateAction>
+                  <RoutingAction>
+                    <FollowTrajectoryAction>
+                      <Trajectory closed="false" name="oncoming_vehicle_trajectory">
+                        <ParameterDeclarations/>
+                        <Shape>
+                          <Polyline>
+                            <Vertex time="0.00">
+                              <Position>
+                                <WorldPosition x="78.000" y="1.750" z="0.0" h="3.141592653589793"/>
+                              </Position>
+                            </Vertex>
+                            <Vertex time="2.40">
+                              <Position>
+                                <WorldPosition x="54.000" y="1.750" z="0.0" h="3.141592653589793"/>
+                              </Position>
+                            </Vertex>
+                            <Vertex time="3.15">
+                              <Position>
+                                <WorldPosition x="41.300" y="1.750" z="0.0" h="3.141592653589793"/>
+                              </Position>
+                            </Vertex>
+                            <!-- Freeze just before pass-through: front-to-front contact without centre overlap. -->
+                            <Vertex time="8.00">
+                              <Position>
+                                <WorldPosition x="41.300" y="1.750" z="0.0" h="3.141592653589793"/>
+                              </Position>
+                            </Vertex>
+                          </Polyline>
+                        </Shape>
+                      </Trajectory>
+                      <TimeReference>
+                        <Timing domainAbsoluteRelative="relative" offset="0.0" scale="1.0"/>
+                      </TimeReference>
+                      <TrajectoryFollowingMode followingMode="position"/>
+                    </FollowTrajectoryAction>
+                  </RoutingAction>
+                </PrivateAction>
+              </Action>
+              <StartTrigger>
+                <ConditionGroup>
+                  <Condition name="oncoming_vehicle_start" delay="0.0" conditionEdge="rising">
+                    <ByValueCondition>
+                      <SimulationTimeCondition value="0.1" rule="greaterThan"/>
+                    </ByValueCondition>
+                  </Condition>
+                </ConditionGroup>
+              </StartTrigger>
+            </Event>
+          </Maneuver>
+        </ManeuverGroup>
+
+        <StartTrigger>
+          <ConditionGroup>
+            <Condition name="s04_frontal_interurbana_recta_act_start" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StartTrigger>
+
+        <StopTrigger>
+          <ConditionGroup>
+            <Condition name="s04_frontal_interurbana_recta_act_stop" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="8.0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StopTrigger>
+      </Act>
+    </Story>
+
+    <StopTrigger>
+      <ConditionGroup>
+        <Condition name="s04_frontal_interurbana_recta_stop" delay="0.0" conditionEdge="rising">
+          <ByValueCondition>
+            <SimulationTimeCondition value="8.0" rule="greaterThan"/>
+          </ByValueCondition>
+        </Condition>
+      </ConditionGroup>
+    </StopTrigger>
+  </Storyboard>
+</OpenSCENARIO>

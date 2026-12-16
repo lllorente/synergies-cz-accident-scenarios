@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSCENARIO>
+  <FileHeader revMajor="1" revMinor="0" date="2026-07-09T03:02:49" description="Colisión frontolateral en intersección urbana" author="Centro Zaragoza / SYNERGIES">
+    <Property name="scenario_id" value="S02"/>
+    <Property name="scenario_slug" value="s02_frontolateral_interseccion_urbano"/>
+    <Property name="scenario_title" value="Colisión frontolateral en intersección urbana"/>
+    <Property name="severity" value="Grave"/>
+    <Property name="accident_type" value="Frontolateral collision / side-impact at intersection"/>
+    <Property name="road_environment" value="Urbano"/>
+    <Property name="carla_map" value="Town10HD_Opt"/>
+    <Property name="accident_summary" value="Dos vehículos se aproximan a una intersección urbana desde trayectorias aproximadamente perpendiculares. El caso representa un fallo de prioridad, percepción lateral o sincronización incorrecta en el cruce. Ambos vehículos llegan casi simultáneamente al punto de conflicto y se produce una colisión frontolateral."/>
+    <Property name="adas_relevance" value="AEB_intersection, cross_traffic_alert, intersection_assist, FCW"/>
+    <Property name="story_phases" value="EgoVehicle approaches an urban intersection. | LateralVehicle approaches from a lateral/perpendicular road. | Both vehicles reach the conflict point with similar time-to-collision. | A frontolateral impact occurs at or near the intersection centre."/>
+    <Property name="success_criteria" value="Impact angle is approximately lateral/perpendicular. | Both vehicles arrive at the conflict area nearly simultaneously. | The conflict is representative of priority/perception errors at urban intersections."/>
+    <Property name="road_context" value="urban_intersection"/>
+    <Property name="ego_speed_kmh" value="40"/>
+    <Property name="lateral_speed_kmh" value="32"/>
+    <Property name="intersection_angle_deg_range" value="65-115"/>
+    <Property name="ego_distance_to_conflict_m_range" value="24-48"/>
+    <Property name="lateral_distance_to_conflict_m_range" value="18-42"/>
+    <Property name="max_ttc_difference_s" value="0.65"/>
+    <Property name="primary_conflict" value="simultaneous_arrival_to_intersection_conflict_point"/>
+  </FileHeader>
+
+  <ParameterDeclarations>
+    <ParameterDeclaration name="road_context" parameterType="string" value="urban_intersection"/>
+    <ParameterDeclaration name="ego_speed_kmh" parameterType="string" value="40"/>
+    <ParameterDeclaration name="lateral_speed_kmh" parameterType="string" value="32"/>
+    <ParameterDeclaration name="intersection_angle_deg_range" parameterType="string" value="65-115"/>
+    <ParameterDeclaration name="ego_distance_to_conflict_m_range" parameterType="string" value="24-48"/>
+    <ParameterDeclaration name="lateral_distance_to_conflict_m_range" parameterType="string" value="18-42"/>
+    <ParameterDeclaration name="max_ttc_difference_s" parameterType="string" value="0.65"/>
+    <ParameterDeclaration name="primary_conflict" parameterType="string" value="simultaneous_arrival_to_intersection_conflict_point"/>
+  </ParameterDeclarations>
+
+  <CatalogLocations/>
+
+  <RoadNetwork>
+    <LogicFile filepath="Town10HD_Opt"/>
+  </RoadNetwork>
+
+  <Entities>
+      <ScenarioObject name="EgoVehicle">
+        <Vehicle name="vehicle.tesla.model3" vehicleCategory="car">
+          <ParameterDeclarations/>
+          <Properties>
+            <Property name="carla_blueprint" value="vehicle.tesla.model3"/>
+            <Property name="role_description" value="Vehículo que circula por la vía principal o de aproximación seleccionada."/>
+          </Properties>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="2.0" length="4.8" height="1.8"/>
+          </BoundingBox>
+          <Performance maxSpeed="69.44" maxAcceleration="8.0" maxDeceleration="10.0"/>
+          <Axles>
+            <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3"/>
+            <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3"/>
+          </Axles>
+        </Vehicle>
+      </ScenarioObject>
+      <ScenarioObject name="LateralVehicle">
+        <Vehicle name="vehicle.audi.tt" vehicleCategory="car">
+          <ParameterDeclarations/>
+          <Properties>
+            <Property name="carla_blueprint" value="vehicle.audi.tt"/>
+            <Property name="role_description" value="Vehículo que aparece desde una vía lateral/perpendicular."/>
+          </Properties>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="2.0" length="4.8" height="1.8"/>
+          </BoundingBox>
+          <Performance maxSpeed="69.44" maxAcceleration="8.0" maxDeceleration="10.0"/>
+          <Axles>
+            <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3"/>
+            <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3"/>
+          </Axles>
+        </Vehicle>
+      </ScenarioObject>
+  </Entities>
+
+  <Storyboard>
+    <Init>
+      <Actions>
+        <GlobalAction>
+          <EnvironmentAction>
+            <Environment name="s02_frontolateral_interseccion_urbano_environment">
+              <TimeOfDay animation="false" dateTime="2026-07-09T03:02:49"/>
+              <Weather cloudState="free">
+                <Sun azimuth="0.0" elevation="1.0" intensity="1.0"/>
+                <Fog visualRange="100000.0"/>
+                <Precipitation precipitationType="dry" intensity="0.0"/>
+              </Weather>
+              <RoadCondition frictionScaleFactor="1.0"/>
+            </Environment>
+          </EnvironmentAction>
+        </GlobalAction>
+        <Private entityRef="EgoVehicle">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <WorldPosition x="0.0" y="0.0" z="0.0" h="0.0"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+        </Private>
+      </Actions>
+    </Init>
+
+    <Story name="s02_frontolateral_interseccion_urbano_story">
+      <Act name="s02_frontolateral_interseccion_urbano_act">
+        <ManeuverGroup maximumExecutionCount="1" name="s02_frontolateral_interseccion_urbano_maneuver_group">
+          <Actors selectTriggeringEntities="false">
+            <EntityRef entityRef="EgoVehicle"/>
+          </Actors>
+          <Maneuver name="s02_frontolateral_interseccion_urbano_maneuver">
+            <Event name="s02_frontolateral_interseccion_urbano_event" priority="overwrite">
+              <Action name="s02_frontolateral_interseccion_urbano_conceptual_action">
+                <UserDefinedAction>
+                  <CustomCommandAction type="scenario_description">
+                    EgoVehicle approaches an urban intersection. | LateralVehicle approaches from a lateral/perpendicular road. | Both vehicles reach the conflict point with similar time-to-collision. | A frontolateral impact occurs at or near the intersection centre.
+                  </CustomCommandAction>
+                </UserDefinedAction>
+              </Action>
+              <StartTrigger>
+                <ConditionGroup>
+                  <Condition name="start_at_simulation_time_zero" delay="0.0" conditionEdge="rising">
+                    <ByValueCondition>
+                      <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+                    </ByValueCondition>
+                  </Condition>
+                </ConditionGroup>
+              </StartTrigger>
+            </Event>
+          </Maneuver>
+        </ManeuverGroup>
+        <StartTrigger>
+          <ConditionGroup>
+            <Condition name="act_start" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StartTrigger>
+        <StopTrigger>
+          <ConditionGroup>
+            <Condition name="act_stop_after_duration" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="12.0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StopTrigger>
+      </Act>
+    </Story>
+
+    <StopTrigger>
+      <ConditionGroup>
+        <Condition name="scenario_stop_after_duration" delay="0.0" conditionEdge="rising">
+          <ByValueCondition>
+            <SimulationTimeCondition value="12.0" rule="greaterThan"/>
+          </ByValueCondition>
+        </Condition>
+      </ConditionGroup>
+    </StopTrigger>
+  </Storyboard>
+</OpenSCENARIO>

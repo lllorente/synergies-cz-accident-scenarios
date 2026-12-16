@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<OpenDRIVE>
+  <header revMajor="1" revMinor="4" name="synergies_interurban_curve_left" version="1.00" date="2026-07-09T11:41:39" north="40" south="-160" east="380" west="240" vendor="Centro Zaragoza / SYNERGIES - mirrored left curve variant" />
+  <road name="interurban_curve" length="115.0" id="1" junction="-1">
+    <link />
+    <type s="0.0" type="rural" />
+    <planView>
+      <geometry s="0.0" x="310.457000" y="-126.736" hdg="1.629592653589793" length="38.0"><line /></geometry>
+      <geometry s="38.0" x="308.224000" y="-88.802" hdg="1.629592653589793" length="45.0">
+        <arc curvature="0.020000000000" />
+      </geometry>
+      <geometry s="83.0" x="289.500000" y="-60.0" hdg="3.041592653589793" length="32.0"><line /></geometry>
+    </planView>
+    <elevationProfile><elevation s="0.0" a="0.0" b="0.0" c="0.0" d="0.0" /></elevationProfile>
+    <lateralProfile />
+    <lanes>
+      <laneOffset s="0.0" a="0.0" b="0.0" c="0.0" d="0.0" />
+      <laneSection s="0.0">
+        <left>
+          <lane id="1" type="driving" level="false">
+            <link />
+            <width sOffset="0.0" a="3.5" b="0" c="0" d="0" />
+            <roadMark sOffset="0.0" type="solid" weight="standard" color="white" width="0.12" />
+          </lane>
+        </left>
+        <center>
+          <lane id="0" type="none" level="false">
+            <roadMark sOffset="0.0" type="broken" weight="standard" color="yellow" width="0.12" />
+          </lane>
+        </center>
+        <right>
+          <lane id="-1" type="driving" level="false">
+            <link />
+            <width sOffset="0.0" a="3.5" b="0" c="0" d="0" />
+            <roadMark sOffset="0.0" type="solid" weight="standard" color="white" width="0.12" />
+          </lane>
+        </right>
+      </laneSection>
+    </lanes>
+    <objects />
+    <signals />
+  </road>
+</OpenDRIVE>

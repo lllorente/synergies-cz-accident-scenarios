@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSCENARIO>
+  <FileHeader revMajor="1" revMinor="0" date="2026-07-09T03:02:49" description="Atropello urbano por peatón oculto en paso de cebra" author="Centro Zaragoza / SYNERGIES">
+    <Property name="scenario_id" value="S03"/>
+    <Property name="scenario_slug" value="s03_atropello_urbano"/>
+    <Property name="scenario_title" value="Atropello urbano por peatón oculto en paso de cebra"/>
+    <Property name="severity" value="Grave"/>
+    <Property name="accident_type" value="Vehicle-pedestrian collision / atropello"/>
+    <Property name="road_environment" value="Urbano"/>
+    <Property name="carla_map" value="Town10HD_Opt"/>
+    <Property name="accident_summary" value="Un vehículo se aproxima a un paso de peatones urbano. Una furgoneta situada antes del paso actúa como oclusor y reduce la visibilidad del peatón. El peatón inicia el cruce desde la zona oculta. El conductor/vehículo detecta tarde el riesgo y la frenada no evita el conflicto, produciéndose un atropello o un casi atropello congelado visualmente en el instante crítico."/>
+    <Property name="adas_relevance" value="AEB_VRU, pedestrian_detection, FCW, occlusion_handling"/>
+    <Property name="story_phases" value="EgoVehicle approaches a crosswalk at urban speed. | OccludingVan blocks the view of the pedestrian waiting/crossing area. | Pedestrian starts crossing from behind the occlusion. | EgoVehicle brakes late and reaches the pedestrian conflict point. | The scenario ends at impact or at a manually frozen critical pre-impact moment."/>
+    <Property name="success_criteria" value="Pedestrian enters the path of EgoVehicle from an occluded area. | EgoVehicle has insufficient time/distance to avoid the conflict. | The key hazard is vulnerable road user occlusion at a crosswalk."/>
+    <Property name="road_context" value="urban_crosswalk"/>
+    <Property name="crosswalk_index" value="19"/>
+    <Property name="ego_speed_kmh" value="50"/>
+    <Property name="pedestrian_cross_speed_mps" value="3.55"/>
+    <Property name="pedestrian_start_time_s" value="0.80"/>
+    <Property name="van_distance_before_crosswalk_m" value="9.0"/>
+    <Property name="ego_distance_before_crosswalk_m" value="38.0"/>
+    <Property name="occlusion" value="van_blocks_pedestrian_visibility"/>
+    <Property name="primary_conflict" value="late_detection_of_occluded_pedestrian"/>
+  </FileHeader>
+
+  <ParameterDeclarations>
+    <ParameterDeclaration name="road_context" parameterType="string" value="urban_crosswalk"/>
+    <ParameterDeclaration name="crosswalk_index" parameterType="string" value="19"/>
+    <ParameterDeclaration name="ego_speed_kmh" parameterType="string" value="50"/>
+    <ParameterDeclaration name="pedestrian_cross_speed_mps" parameterType="string" value="3.55"/>
+    <ParameterDeclaration name="pedestrian_start_time_s" parameterType="string" value="0.80"/>
+    <ParameterDeclaration name="van_distance_before_crosswalk_m" parameterType="string" value="9.0"/>
+    <ParameterDeclaration name="ego_distance_before_crosswalk_m" parameterType="string" value="38.0"/>
+    <ParameterDeclaration name="occlusion" parameterType="string" value="van_blocks_pedestrian_visibility"/>
+    <ParameterDeclaration name="primary_conflict" parameterType="string" value="late_detection_of_occluded_pedestrian"/>
+  </ParameterDeclarations>
+
+  <CatalogLocations/>
+
+  <RoadNetwork>
+    <LogicFile filepath="Town10HD_Opt"/>
+  </RoadNetwork>
+
+  <Entities>
+      <ScenarioObject name="EgoVehicle">
+        <Vehicle name="vehicle.tesla.model3" vehicleCategory="car">
+          <ParameterDeclarations/>
+          <Properties>
+            <Property name="carla_blueprint" value="vehicle.tesla.model3"/>
+            <Property name="role_description" value="Vehículo que se aproxima al paso de peatones."/>
+          </Properties>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="2.0" length="4.8" height="1.8"/>
+          </BoundingBox>
+          <Performance maxSpeed="69.44" maxAcceleration="8.0" maxDeceleration="10.0"/>
+          <Axles>
+            <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3"/>
+            <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3"/>
+          </Axles>
+        </Vehicle>
+      </ScenarioObject>
+      <ScenarioObject name="OccludingVan">
+        <Vehicle name="vehicle.mercedes.sprinter" vehicleCategory="van">
+          <ParameterDeclarations/>
+          <Properties>
+            <Property name="carla_blueprint" value="vehicle.mercedes.sprinter"/>
+            <Property name="role_description" value="Furgoneta oclusora antes del paso de cebra."/>
+          </Properties>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="2.0" length="4.8" height="1.8"/>
+          </BoundingBox>
+          <Performance maxSpeed="69.44" maxAcceleration="8.0" maxDeceleration="10.0"/>
+          <Axles>
+            <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3"/>
+            <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3"/>
+          </Axles>
+        </Vehicle>
+      </ScenarioObject>
+      <ScenarioObject name="Pedestrian">
+        <Pedestrian name="walker.pedestrian.0001" model="adult" mass="80.0" pedestrianCategory="pedestrian">
+          <ParameterDeclarations/>
+          <Properties>
+            <Property name="carla_blueprint" value="walker.pedestrian.0001"/>
+            <Property name="role_description" value="Peatón que cruza desde la zona oculta."/>
+          </Properties>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="0.6" length="0.6" height="1.8"/>
+          </BoundingBox>
+        </Pedestrian>
+      </ScenarioObject>
+  </Entities>
+
+  <Storyboard>
+    <Init>
+      <Actions>
+        <GlobalAction>
+          <EnvironmentAction>
+            <Environment name="s03_atropello_urbano_environment">
+              <TimeOfDay animation="false" dateTime="2026-07-09T03:02:49"/>
+              <Weather cloudState="free">
+                <Sun azimuth="0.0" elevation="1.0" intensity="1.0"/>
+                <Fog visualRange="100000.0"/>
+                <Precipitation precipitationType="dry" intensity="0.0"/>
+              </Weather>
+              <RoadCondition frictionScaleFactor="1.0"/>
+            </Environment>
+          </EnvironmentAction>
+        </GlobalAction>
+        <Private entityRef="EgoVehicle">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <WorldPosition x="0.0" y="0.0" z="0.0" h="0.0"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+        </Private>
+      </Actions>
+    </Init>
+
+    <Story name="s03_atropello_urbano_story">
+      <Act name="s03_atropello_urbano_act">
+        <ManeuverGroup maximumExecutionCount="1" name="s03_atropello_urbano_maneuver_group">
+          <Actors selectTriggeringEntities="false">
+            <EntityRef entityRef="EgoVehicle"/>
+          </Actors>
+          <Maneuver name="s03_atropello_urbano_maneuver">
+            <Event name="s03_atropello_urbano_event" priority="overwrite">
+              <Action name="s03_atropello_urbano_conceptual_action">
+                <UserDefinedAction>
+                  <CustomCommandAction type="scenario_description">
+                    EgoVehicle approaches a crosswalk at urban speed. | OccludingVan blocks the view of the pedestrian waiting/crossing area. | Pedestrian starts crossing from behind the occlusion. | EgoVehicle brakes late and reaches the pedestrian conflict point. | The scenario ends at impact or at a manually frozen critical pre-impact moment.
+                  </CustomCommandAction>
+                </UserDefinedAction>
+              </Action>
+              <StartTrigger>
+                <ConditionGroup>
+                  <Condition name="start_at_simulation_time_zero" delay="0.0" conditionEdge="rising">
+                    <ByValueCondition>
+                      <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+                    </ByValueCondition>
+                  </Condition>
+                </ConditionGroup>
+              </StartTrigger>
+            </Event>
+          </Maneuver>
+        </ManeuverGroup>
+        <StartTrigger>
+          <ConditionGroup>
+            <Condition name="act_start" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StartTrigger>
+        <StopTrigger>
+          <ConditionGroup>
+            <Condition name="act_stop_after_duration" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="12.0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StopTrigger>
+      </Act>
+    </Story>
+
+    <StopTrigger>
+      <ConditionGroup>
+        <Condition name="scenario_stop_after_duration" delay="0.0" conditionEdge="rising">
+          <ByValueCondition>
+            <SimulationTimeCondition value="12.0" rule="greaterThan"/>
+          </ByValueCondition>
+        </Condition>
+      </ConditionGroup>
+    </StopTrigger>
+  </Storyboard>
+</OpenSCENARIO>

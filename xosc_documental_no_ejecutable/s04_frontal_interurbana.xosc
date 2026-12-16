@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSCENARIO>
+  <FileHeader revMajor="1" revMinor="0" date="2026-07-09T03:02:49" description="Colisión frontal interurbana por adelantamiento imprudente en curva" author="Centro Zaragoza / SYNERGIES">
+    <Property name="scenario_id" value="S04"/>
+    <Property name="scenario_slug" value="s04_frontal_interurbana"/>
+    <Property name="scenario_title" value="Colisión frontal interurbana por adelantamiento imprudente en curva"/>
+    <Property name="severity" value="Grave"/>
+    <Property name="accident_type" value="Head-on collision / colisión frontal"/>
+    <Property name="road_environment" value="Interurbano"/>
+    <Property name="carla_map" value="Town04_Opt"/>
+    <Property name="accident_summary" value="En una carretera convencional interurbana con curva y visibilidad limitada, una Mercedes Sprinter circula como vehículo líder por el carril derecho. El vehículo ego circula detrás y decide adelantar al inicio de la zona de curva, invadiendo el carril contrario. Un vehículo azul circula por el carril izquierdo/opuesto siguiendo una trayectoria manual ajustada a la curva. La maniobra genera un conflicto frontal o frontolateral en el carril contrario."/>
+    <Property name="adas_relevance" value="AEB, FCW, lane_keeping, overtaking_assist, oncoming_vehicle_detection, curve_speed_assist"/>
+    <Property name="story_phases" value="LeadVehicle travels ahead of EgoVehicle on a conventional interurban road. | The road geometry includes a curve with reduced visibility. | EgoVehicle initiates an overtaking manoeuvre early and moves to the opposite lane. | OncomingVehicle is already occupying the opposite lane and approaches along the curve. | The vehicles reach a frontal/frontolateral conflict in the opposite lane."/>
+    <Property name="success_criteria" value="EgoVehicle crosses into the opposite lane during overtaking. | OncomingVehicle is present in the invaded lane. | The conflict is caused by unsafe overtaking with insufficient visibility."/>
+    <Property name="road_context" value="interurban_conventional_road_curve"/>
+    <Property name="manual_start_x" value="311.043"/>
+    <Property name="manual_start_y" value="-116.736"/>
+    <Property name="manual_yaw_deg" value="86.631"/>
+    <Property name="right_lane_offset_m" value="2.85"/>
+    <Property name="left_lane_manual_path" value="provided_as_polyline_properties"/>
+    <Property name="oncoming_x_shift_m" value="-7.9"/>
+    <Property name="oncoming_y_shift_m" value="-4.8"/>
+    <Property name="leader_vehicle" value="vehicle.mercedes.sprinter"/>
+    <Property name="leader_speed_kmh" value="46"/>
+    <Property name="ego_initial_speed_kmh" value="48"/>
+    <Property name="ego_overtake_speed_kmh" value="76"/>
+    <Property name="oncoming_speed_kmh" value="58"/>
+    <Property name="overtake_start_time_s" value="0.20"/>
+    <Property name="primary_conflict" value="unsafe_overtaking_in_curve_with_oncoming_vehicle"/>
+    <Property name="left_lane_manual_polyline_xyz_yaw" value="x=314.934,y=-121.681,yaw=94.631 ; x=314.530,y=-116.697,yaw=94.631 ; x=314.127,y=-111.714,yaw=94.631 ; x=313.319,y=-101.746,yaw=94.631 ; x=312.916,y=-96.763,yaw=94.631 ; x=312.512,y=-91.779,yaw=86.631 ; x=312.806,y=-86.788,yaw=78.631 ; x=313.792,y=-81.886,yaw=78.631 ; x=315.450,y=-77.169,yaw=70.631 ; x=317.748,y=-72.728,yaw=54.631 ; x=321.182,y=-69.094,yaw=38.631 ; x=325.484,y=-66.546,yaw=30.631 ; x=330.099,y=-64.622,yaw=14.631 ; x=334.937,y=-63.359,yaw=6.631 ; x=339.904,y=-62.782,yaw=6.631"/>
+  </FileHeader>
+
+  <ParameterDeclarations>
+    <ParameterDeclaration name="road_context" parameterType="string" value="interurban_conventional_road_curve"/>
+    <ParameterDeclaration name="manual_start_x" parameterType="string" value="311.043"/>
+    <ParameterDeclaration name="manual_start_y" parameterType="string" value="-116.736"/>
+    <ParameterDeclaration name="manual_yaw_deg" parameterType="string" value="86.631"/>
+    <ParameterDeclaration name="right_lane_offset_m" parameterType="string" value="2.85"/>
+    <ParameterDeclaration name="left_lane_manual_path" parameterType="string" value="provided_as_polyline_properties"/>
+    <ParameterDeclaration name="oncoming_x_shift_m" parameterType="string" value="-7.9"/>
+    <ParameterDeclaration name="oncoming_y_shift_m" parameterType="string" value="-4.8"/>
+    <ParameterDeclaration name="leader_vehicle" parameterType="string" value="vehicle.mercedes.sprinter"/>
+    <ParameterDeclaration name="leader_speed_kmh" parameterType="string" value="46"/>
+    <ParameterDeclaration name="ego_initial_speed_kmh" parameterType="string" value="48"/>
+    <ParameterDeclaration name="ego_overtake_speed_kmh" parameterType="string" value="76"/>
+    <ParameterDeclaration name="oncoming_speed_kmh" parameterType="string" value="58"/>
+    <ParameterDeclaration name="overtake_start_time_s" parameterType="string" value="0.20"/>
+    <ParameterDeclaration name="primary_conflict" parameterType="string" value="unsafe_overtaking_in_curve_with_oncoming_vehicle"/>
+  </ParameterDeclarations>
+
+  <CatalogLocations/>
+
+  <RoadNetwork>
+    <LogicFile filepath="Town04_Opt"/>
+  </RoadNetwork>
+
+  <Entities>
+      <ScenarioObject name="LeadVehicle">
+        <Vehicle name="vehicle.mercedes.sprinter" vehicleCategory="van">
+          <ParameterDeclarations/>
+          <Properties>
+            <Property name="carla_blueprint" value="vehicle.mercedes.sprinter"/>
+            <Property name="role_description" value="Vehículo líder lento/medio que condiciona el adelantamiento."/>
+          </Properties>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="2.0" length="4.8" height="1.8"/>
+          </BoundingBox>
+          <Performance maxSpeed="69.44" maxAcceleration="8.0" maxDeceleration="10.0"/>
+          <Axles>
+            <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3"/>
+            <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3"/>
+          </Axles>
+        </Vehicle>
+      </ScenarioObject>
+      <ScenarioObject name="EgoVehicle">
+        <Vehicle name="vehicle.tesla.model3" vehicleCategory="car">
+          <ParameterDeclarations/>
+          <Properties>
+            <Property name="carla_blueprint" value="vehicle.tesla.model3"/>
+            <Property name="role_description" value="Vehículo que inicia el adelantamiento imprudente."/>
+          </Properties>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="2.0" length="4.8" height="1.8"/>
+          </BoundingBox>
+          <Performance maxSpeed="69.44" maxAcceleration="8.0" maxDeceleration="10.0"/>
+          <Axles>
+            <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3"/>
+            <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3"/>
+          </Axles>
+        </Vehicle>
+      </ScenarioObject>
+      <ScenarioObject name="OncomingVehicle">
+        <Vehicle name="vehicle.audi.tt" vehicleCategory="car">
+          <ParameterDeclarations/>
+          <Properties>
+            <Property name="carla_blueprint" value="vehicle.audi.tt"/>
+            <Property name="role_description" value="Vehículo contrario situado en el carril izquierdo/opuesto."/>
+          </Properties>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="2.0" length="4.8" height="1.8"/>
+          </BoundingBox>
+          <Performance maxSpeed="69.44" maxAcceleration="8.0" maxDeceleration="10.0"/>
+          <Axles>
+            <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3"/>
+            <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3"/>
+          </Axles>
+        </Vehicle>
+      </ScenarioObject>
+  </Entities>
+
+  <Storyboard>
+    <Init>
+      <Actions>
+        <GlobalAction>
+          <EnvironmentAction>
+            <Environment name="s04_frontal_interurbana_environment">
+              <TimeOfDay animation="false" dateTime="2026-07-09T03:02:49"/>
+              <Weather cloudState="free">
+                <Sun azimuth="0.0" elevation="1.0" intensity="1.0"/>
+                <Fog visualRange="100000.0"/>
+                <Precipitation precipitationType="dry" intensity="0.0"/>
+              </Weather>
+              <RoadCondition frictionScaleFactor="1.0"/>
+            </Environment>
+          </EnvironmentAction>
+        </GlobalAction>
+        <Private entityRef="LeadVehicle">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <WorldPosition x="0.0" y="0.0" z="0.0" h="0.0"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+        </Private>
+      </Actions>
+    </Init>
+
+    <Story name="s04_frontal_interurbana_story">
+      <Act name="s04_frontal_interurbana_act">
+        <ManeuverGroup maximumExecutionCount="1" name="s04_frontal_interurbana_maneuver_group">
+          <Actors selectTriggeringEntities="false">
+            <EntityRef entityRef="LeadVehicle"/>
+          </Actors>
+          <Maneuver name="s04_frontal_interurbana_maneuver">
+            <Event name="s04_frontal_interurbana_event" priority="overwrite">
+              <Action name="s04_frontal_interurbana_conceptual_action">
+                <UserDefinedAction>
+                  <CustomCommandAction type="scenario_description">
+                    LeadVehicle travels ahead of EgoVehicle on a conventional interurban road. | The road geometry includes a curve with reduced visibility. | EgoVehicle initiates an overtaking manoeuvre early and moves to the opposite lane. | OncomingVehicle is already occupying the opposite lane and approaches along the curve. | The vehicles reach a frontal/frontolateral conflict in the opposite lane.
+                  </CustomCommandAction>
+                </UserDefinedAction>
+              </Action>
+              <StartTrigger>
+                <ConditionGroup>
+                  <Condition name="start_at_simulation_time_zero" delay="0.0" conditionEdge="rising">
+                    <ByValueCondition>
+                      <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+                    </ByValueCondition>
+                  </Condition>
+                </ConditionGroup>
+              </StartTrigger>
+            </Event>
+          </Maneuver>
+        </ManeuverGroup>
+        <StartTrigger>
+          <ConditionGroup>
+            <Condition name="act_start" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StartTrigger>
+        <StopTrigger>
+          <ConditionGroup>
+            <Condition name="act_stop_after_duration" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="12.0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StopTrigger>
+      </Act>
+    </Story>
+
+    <StopTrigger>
+      <ConditionGroup>
+        <Condition name="scenario_stop_after_duration" delay="0.0" conditionEdge="rising">
+          <ByValueCondition>
+            <SimulationTimeCondition value="12.0" rule="greaterThan"/>
+          </ByValueCondition>
+        </Condition>
+      </ConditionGroup>
+    </StopTrigger>
+  </Storyboard>
+</OpenSCENARIO>

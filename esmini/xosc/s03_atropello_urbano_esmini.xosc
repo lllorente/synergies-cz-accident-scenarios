@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSCENARIO>
+  <FileHeader revMajor="1" revMinor="0" date="2026-07-09T11:41:39" description="S03 Atropello urbano" author="Centro Zaragoza / SYNERGIES"/>
+
+  <ParameterDeclarations>
+    <ParameterDeclaration name="meta_scenario_id" parameterType="string" value="S03"/>
+    <ParameterDeclaration name="meta_scenario_slug" parameterType="string" value="s03_atropello_urbano"/>
+    <ParameterDeclaration name="meta_accident_type" parameterType="string" value="urban_pedestrian_collision"/>
+    <ParameterDeclaration name="meta_accident_summary" parameterType="string" value="Urban pedestrian collision at an occluded crosswalk."/>
+    <ParameterDeclaration name="ego_speed_kmh" parameterType="double" value="50"/>
+    <ParameterDeclaration name="pedestrian_cross_speed_mps" parameterType="double" value="3.55"/>
+    <ParameterDeclaration name="source_carla_crosswalk_group_index" parameterType="string" value="19"/>
+    <ParameterDeclaration name="freeze_time_s" parameterType="double" value="2.75"/>
+    <ParameterDeclaration name="post_conflict_behavior" parameterType="string" value="freeze_before_pedestrian_pass_through_preserving_original_approach"/>
+  </ParameterDeclarations>
+
+  <CatalogLocations/>
+
+  <RoadNetwork>
+    <LogicFile filepath="../xodr/synergies_straight_road.xodr"/>
+  </RoadNetwork>
+
+  <Entities>
+
+      <ScenarioObject name="EgoVehicle">
+        <Vehicle name="ego_vehicle" vehicleCategory="car">
+          <ParameterDeclarations/>
+          <Properties/>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="2.0" length="4.5" height="1.7"/>
+          </BoundingBox>
+          <Performance maxSpeed="70.0" maxAcceleration="8.0" maxDeceleration="10.0"/>
+          <Axles>
+            <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3"/>
+            <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3"/>
+          </Axles>
+        </Vehicle>
+      </ScenarioObject>
+      <ScenarioObject name="OccludingVan">
+        <Vehicle name="occluding_van" vehicleCategory="van">
+          <ParameterDeclarations/>
+          <Properties/>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="2.0" length="4.5" height="1.7"/>
+          </BoundingBox>
+          <Performance maxSpeed="70.0" maxAcceleration="8.0" maxDeceleration="10.0"/>
+          <Axles>
+            <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3"/>
+            <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3"/>
+          </Axles>
+        </Vehicle>
+      </ScenarioObject>
+      <ScenarioObject name="Pedestrian">
+        <Pedestrian name="pedestrian_adult" model="adult" mass="80.0" pedestrianCategory="pedestrian">
+          <ParameterDeclarations/>
+          <Properties/>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="0.6" length="0.6" height="1.8"/>
+          </BoundingBox>
+        </Pedestrian>
+      </ScenarioObject>
+  </Entities>
+
+  <Storyboard>
+    <Init>
+      <Actions>
+
+        <Private entityRef="EgoVehicle">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <WorldPosition x="0.000" y="-1.750" z="0.0" h="0.0"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+          <PrivateAction>
+            <LongitudinalAction>
+              <SpeedAction>
+                <SpeedActionDynamics dynamicsShape="step" value="0.0" dynamicsDimension="time"/>
+                <SpeedActionTarget>
+                  <AbsoluteTargetSpeed value="13.9"/>
+                </SpeedActionTarget>
+              </SpeedAction>
+            </LongitudinalAction>
+          </PrivateAction>
+        </Private>
+        <Private entityRef="OccludingVan">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <WorldPosition x="35.000" y="-5.200" z="0.0" h="0.0"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+          <PrivateAction>
+            <LongitudinalAction>
+              <SpeedAction>
+                <SpeedActionDynamics dynamicsShape="step" value="0.0" dynamicsDimension="time"/>
+                <SpeedActionTarget>
+                  <AbsoluteTargetSpeed value="0.0"/>
+                </SpeedActionTarget>
+              </SpeedAction>
+            </LongitudinalAction>
+          </PrivateAction>
+        </Private>
+        <Private entityRef="Pedestrian">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <WorldPosition x="42.000" y="-6.000" z="0.0" h="1.5707963267948966"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+          <PrivateAction>
+            <LongitudinalAction>
+              <SpeedAction>
+                <SpeedActionDynamics dynamicsShape="step" value="0.0" dynamicsDimension="time"/>
+                <SpeedActionTarget>
+                  <AbsoluteTargetSpeed value="0.0"/>
+                </SpeedActionTarget>
+              </SpeedAction>
+            </LongitudinalAction>
+          </PrivateAction>
+        </Private>
+      </Actions>
+    </Init>
+
+    <Story name="s03_atropello_urbano_story">
+      <Act name="s03_atropello_urbano_act">
+
+        <ManeuverGroup maximumExecutionCount="1" name="ego_approaches_crosswalk_group">
+          <Actors selectTriggeringEntities="false">
+            <EntityRef entityRef="EgoVehicle"/>
+          </Actors>
+          <Maneuver name="ego_approaches_crosswalk_maneuver">
+            <Event name="ego_approaches_crosswalk_event" priority="overwrite" maximumExecutionCount="1">
+              <Action name="ego_approaches_crosswalk_follow_trajectory">
+                <PrivateAction>
+                  <RoutingAction>
+                    <FollowTrajectoryAction>
+                      <Trajectory closed="false" name="ego_approaches_crosswalk_trajectory">
+                        <ParameterDeclarations/>
+                        <Shape>
+                          <Polyline>
+                    <Vertex time="0.00">
+                      <Position>
+                        <WorldPosition x="0.000" y="-1.750" z="0.0" h="0"/>
+                      </Position>
+                    </Vertex>
+                    <Vertex time="2.70">
+                      <Position>
+                        <WorldPosition x="36.000" y="-1.750" z="0.0" h="0"/>
+                      </Position>
+                    </Vertex>
+                    <Vertex time="2.75">
+                      <Position>
+                        <WorldPosition x="36.600" y="-1.750" z="0.0" h="0"/>
+                      </Position>
+                    </Vertex>
+                    <!-- Freeze before pedestrian pass-through. Original post-impact trajectory removed. -->
+                    <Vertex time="8.00">
+                      <Position>
+                        <WorldPosition x="36.600" y="-1.750" z="0.0" h="0"/>
+                      </Position>
+                    </Vertex>
+                          </Polyline>
+                        </Shape>
+                      </Trajectory>
+                      <TimeReference>
+                        <Timing domainAbsoluteRelative="relative" offset="0.0" scale="1.0"/>
+                      </TimeReference>
+                      <TrajectoryFollowingMode followingMode="position"/>
+                    </FollowTrajectoryAction>
+                  </RoutingAction>
+                </PrivateAction>
+              </Action>
+              <StartTrigger>
+                <ConditionGroup>
+                  <Condition name="ego_approaches_crosswalk_start" delay="0.0" conditionEdge="rising">
+                    <ByValueCondition>
+                      <SimulationTimeCondition value="0.1" rule="greaterThan"/>
+                    </ByValueCondition>
+                  </Condition>
+                </ConditionGroup>
+              </StartTrigger>
+            </Event>
+          </Maneuver>
+        </ManeuverGroup>
+
+        <ManeuverGroup maximumExecutionCount="1" name="occluded_pedestrian_crossing_group">
+          <Actors selectTriggeringEntities="false">
+            <EntityRef entityRef="Pedestrian"/>
+          </Actors>
+          <Maneuver name="occluded_pedestrian_crossing_maneuver">
+            <Event name="occluded_pedestrian_crossing_event" priority="overwrite" maximumExecutionCount="1">
+              <Action name="occluded_pedestrian_crossing_follow_trajectory">
+                <PrivateAction>
+                  <RoutingAction>
+                    <FollowTrajectoryAction>
+                      <Trajectory closed="false" name="occluded_pedestrian_crossing_trajectory">
+                        <ParameterDeclarations/>
+                        <Shape>
+                          <Polyline>
+                    <Vertex time="0.00">
+                      <Position>
+                        <WorldPosition x="42.000" y="-6.000" z="0.0" h="1.5707963267948966"/>
+                      </Position>
+                    </Vertex>
+                    <Vertex time="0.80">
+                      <Position>
+                        <WorldPosition x="42.000" y="-6.000" z="0.0" h="1.5707963267948966"/>
+                      </Position>
+                    </Vertex>
+                    <Vertex time="2.75">
+                      <Position>
+                        <WorldPosition x="42.000" y="-2.100" z="0.0" h="1.5707963267948966"/>
+                      </Position>
+                    </Vertex>
+                    <!-- Freeze before pedestrian pass-through. Original post-impact trajectory removed. -->
+                    <Vertex time="8.00">
+                      <Position>
+                        <WorldPosition x="42.000" y="-2.100" z="0.0" h="1.5707963267948966"/>
+                      </Position>
+                    </Vertex>
+                          </Polyline>
+                        </Shape>
+                      </Trajectory>
+                      <TimeReference>
+                        <Timing domainAbsoluteRelative="relative" offset="0.0" scale="1.0"/>
+                      </TimeReference>
+                      <TrajectoryFollowingMode followingMode="position"/>
+                    </FollowTrajectoryAction>
+                  </RoutingAction>
+                </PrivateAction>
+              </Action>
+              <StartTrigger>
+                <ConditionGroup>
+                  <Condition name="occluded_pedestrian_crossing_start" delay="0.0" conditionEdge="rising">
+                    <ByValueCondition>
+                      <SimulationTimeCondition value="0.1" rule="greaterThan"/>
+                    </ByValueCondition>
+                  </Condition>
+                </ConditionGroup>
+              </StartTrigger>
+            </Event>
+          </Maneuver>
+        </ManeuverGroup>
+        <StartTrigger>
+          <ConditionGroup>
+            <Condition name="s03_atropello_urbano_act_start" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StartTrigger>
+        <StopTrigger>
+          <ConditionGroup>
+            <Condition name="s03_atropello_urbano_act_stop" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="8.0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StopTrigger>
+      </Act>
+    </Story>
+
+    <StopTrigger>
+      <ConditionGroup>
+        <Condition name="s03_atropello_urbano_stop" delay="0.0" conditionEdge="rising">
+          <ByValueCondition>
+            <SimulationTimeCondition value="8.0" rule="greaterThan"/>
+          </ByValueCondition>
+        </Condition>
+      </ConditionGroup>
+    </StopTrigger>
+  </Storyboard>
+</OpenSCENARIO>

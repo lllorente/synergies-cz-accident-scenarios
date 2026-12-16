@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSCENARIO>
+  <FileHeader revMajor="1" revMinor="0" date="2026-07-09T03:02:49" description="Alcance urbano por frenada brusca ante peatón oculto" author="Centro Zaragoza / SYNERGIES">
+    <Property name="scenario_id" value="S01"/>
+    <Property name="scenario_slug" value="s01_alcance_urbano"/>
+    <Property name="scenario_title" value="Alcance urbano por frenada brusca ante peatón oculto"/>
+    <Property name="severity" value="Grave"/>
+    <Property name="accident_type" value="Rear-end collision / alcance trasero"/>
+    <Property name="road_environment" value="Urbano"/>
+    <Property name="carla_map" value="Town10HD_Opt"/>
+    <Property name="accident_summary" value="Un vehículo líder circula por una vía urbana y se aproxima a un paso de peatones. Una furgoneta estacionada/oclusora reduce la visibilidad lateral. Un peatón inicia el cruce. El líder detecta el riesgo y frena de forma brusca para evitar el atropello. El vehículo seguidor circula con distancia de seguridad insuficiente y no reacciona a tiempo, provocando un alcance trasero."/>
+    <Property name="adas_relevance" value="AEB, FCW, ACC, driver_monitoring, pedestrian_detection"/>
+    <Property name="story_phases" value="LeadVehicle and EgoFollower approach an urban crosswalk. | OccludingVan blocks lateral visibility of Pedestrian. | Pedestrian starts crossing from the occluded side. | LeadVehicle performs an emergency braking manoeuvre. | EgoFollower reacts too late and collides with the rear of LeadVehicle."/>
+    <Property name="success_criteria" value="Rear impact between EgoFollower and LeadVehicle. | LeadVehicle avoids the pedestrian or stops before the pedestrian conflict area. | The accident is caused by insufficient safety distance and delayed reaction."/>
+    <Property name="road_context" value="urban_crosswalk"/>
+    <Property name="crosswalk_index" value="19"/>
+    <Property name="lead_speed_kmh" value="50"/>
+    <Property name="follower_speed_kmh" value="58"/>
+    <Property name="follower_gap_m" value="8"/>
+    <Property name="lead_brake_start_s" value="4.0"/>
+    <Property name="lead_full_stop_s" value="4.7"/>
+    <Property name="follower_reaction_time_s" value="3.3"/>
+    <Property name="occlusion" value="van_occludes_pedestrian"/>
+    <Property name="primary_conflict" value="insufficient_following_distance_after_lead_vehicle_braking"/>
+  </FileHeader>
+
+  <ParameterDeclarations>
+    <ParameterDeclaration name="road_context" parameterType="string" value="urban_crosswalk"/>
+    <ParameterDeclaration name="crosswalk_index" parameterType="string" value="19"/>
+    <ParameterDeclaration name="lead_speed_kmh" parameterType="string" value="50"/>
+    <ParameterDeclaration name="follower_speed_kmh" parameterType="string" value="58"/>
+    <ParameterDeclaration name="follower_gap_m" parameterType="string" value="8"/>
+    <ParameterDeclaration name="lead_brake_start_s" parameterType="string" value="4.0"/>
+    <ParameterDeclaration name="lead_full_stop_s" parameterType="string" value="4.7"/>
+    <ParameterDeclaration name="follower_reaction_time_s" parameterType="string" value="3.3"/>
+    <ParameterDeclaration name="occlusion" parameterType="string" value="van_occludes_pedestrian"/>
+    <ParameterDeclaration name="primary_conflict" parameterType="string" value="insufficient_following_distance_after_lead_vehicle_braking"/>
+  </ParameterDeclarations>
+
+  <CatalogLocations/>
+
+  <RoadNetwork>
+    <LogicFile filepath="Town10HD_Opt"/>
+  </RoadNetwork>
+
+  <Entities>
+      <ScenarioObject name="LeadVehicle">
+        <Vehicle name="vehicle.tesla.model3" vehicleCategory="car">
+          <ParameterDeclarations/>
+          <Properties>
+            <Property name="carla_blueprint" value="vehicle.tesla.model3"/>
+            <Property name="role_description" value="Vehículo líder que frena por riesgo de atropello."/>
+          </Properties>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="2.0" length="4.8" height="1.8"/>
+          </BoundingBox>
+          <Performance maxSpeed="69.44" maxAcceleration="8.0" maxDeceleration="10.0"/>
+          <Axles>
+            <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3"/>
+            <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3"/>
+          </Axles>
+        </Vehicle>
+      </ScenarioObject>
+      <ScenarioObject name="EgoFollower">
+        <Vehicle name="vehicle.audi.tt" vehicleCategory="car">
+          <ParameterDeclarations/>
+          <Properties>
+            <Property name="carla_blueprint" value="vehicle.audi.tt"/>
+            <Property name="role_description" value="Vehículo seguidor que alcanza al líder por detrás."/>
+          </Properties>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="2.0" length="4.8" height="1.8"/>
+          </BoundingBox>
+          <Performance maxSpeed="69.44" maxAcceleration="8.0" maxDeceleration="10.0"/>
+          <Axles>
+            <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3"/>
+            <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3"/>
+          </Axles>
+        </Vehicle>
+      </ScenarioObject>
+      <ScenarioObject name="OccludingVan">
+        <Vehicle name="vehicle.mercedes.sprinter" vehicleCategory="van">
+          <ParameterDeclarations/>
+          <Properties>
+            <Property name="carla_blueprint" value="vehicle.mercedes.sprinter"/>
+            <Property name="role_description" value="Furgoneta oclusora junto al paso de peatones."/>
+          </Properties>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="2.0" length="4.8" height="1.8"/>
+          </BoundingBox>
+          <Performance maxSpeed="69.44" maxAcceleration="8.0" maxDeceleration="10.0"/>
+          <Axles>
+            <FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.7" positionX="1.4" positionZ="0.3"/>
+            <RearAxle maxSteering="0.0" wheelDiameter="0.6" trackWidth="1.7" positionX="-1.4" positionZ="0.3"/>
+          </Axles>
+        </Vehicle>
+      </ScenarioObject>
+      <ScenarioObject name="Pedestrian">
+        <Pedestrian name="walker.pedestrian.0001" model="adult" mass="80.0" pedestrianCategory="pedestrian">
+          <ParameterDeclarations/>
+          <Properties>
+            <Property name="carla_blueprint" value="walker.pedestrian.0001"/>
+            <Property name="role_description" value="Peatón que cruza por el paso de cebra."/>
+          </Properties>
+          <BoundingBox>
+            <Center x="0.0" y="0.0" z="0.9"/>
+            <Dimensions width="0.6" length="0.6" height="1.8"/>
+          </BoundingBox>
+        </Pedestrian>
+      </ScenarioObject>
+  </Entities>
+
+  <Storyboard>
+    <Init>
+      <Actions>
+        <GlobalAction>
+          <EnvironmentAction>
+            <Environment name="s01_alcance_urbano_environment">
+              <TimeOfDay animation="false" dateTime="2026-07-09T03:02:49"/>
+              <Weather cloudState="free">
+                <Sun azimuth="0.0" elevation="1.0" intensity="1.0"/>
+                <Fog visualRange="100000.0"/>
+                <Precipitation precipitationType="dry" intensity="0.0"/>
+              </Weather>
+              <RoadCondition frictionScaleFactor="1.0"/>
+            </Environment>
+          </EnvironmentAction>
+        </GlobalAction>
+        <Private entityRef="LeadVehicle">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <WorldPosition x="0.0" y="0.0" z="0.0" h="0.0"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+        </Private>
+      </Actions>
+    </Init>
+
+    <Story name="s01_alcance_urbano_story">
+      <Act name="s01_alcance_urbano_act">
+        <ManeuverGroup maximumExecutionCount="1" name="s01_alcance_urbano_maneuver_group">
+          <Actors selectTriggeringEntities="false">
+            <EntityRef entityRef="LeadVehicle"/>
+          </Actors>
+          <Maneuver name="s01_alcance_urbano_maneuver">
+            <Event name="s01_alcance_urbano_event" priority="overwrite">
+              <Action name="s01_alcance_urbano_conceptual_action">
+                <UserDefinedAction>
+                  <CustomCommandAction type="scenario_description">
+                    LeadVehicle and EgoFollower approach an urban crosswalk. | OccludingVan blocks lateral visibility of Pedestrian. | Pedestrian starts crossing from the occluded side. | LeadVehicle performs an emergency braking manoeuvre. | EgoFollower reacts too late and collides with the rear of LeadVehicle.
+                  </CustomCommandAction>
+                </UserDefinedAction>
+              </Action>
+              <StartTrigger>
+                <ConditionGroup>
+                  <Condition name="start_at_simulation_time_zero" delay="0.0" conditionEdge="rising">
+                    <ByValueCondition>
+                      <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+                    </ByValueCondition>
+                  </Condition>
+                </ConditionGroup>
+              </StartTrigger>
+            </Event>
+          </Maneuver>
+        </ManeuverGroup>
+        <StartTrigger>
+          <ConditionGroup>
+            <Condition name="act_start" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StartTrigger>
+        <StopTrigger>
+          <ConditionGroup>
+            <Condition name="act_stop_after_duration" delay="0.0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="12.0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StopTrigger>
+      </Act>
+    </Story>
+
+    <StopTrigger>
+      <ConditionGroup>
+        <Condition name="scenario_stop_after_duration" delay="0.0" conditionEdge="rising">
+          <ByValueCondition>
+            <SimulationTimeCondition value="12.0" rule="greaterThan"/>
+          </ByValueCondition>
+        </Condition>
+      </ConditionGroup>
+    </StopTrigger>
+  </Storyboard>
+</OpenSCENARIO>
