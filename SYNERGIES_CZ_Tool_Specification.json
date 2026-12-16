@@ -1,0 +1,68 @@
+{
+  "tool_id": "TBD",
+  "tool_name": "Centro Zaragoza Accident Scenario Demonstrator",
+  "description": "Package of five accident-based driving scenarios developed by Centro Zaragoza for SYNERGIES. It provides concrete ASAM OpenSCENARIO 1.0 scenarios, accompanying ASAM OpenDRIVE road networks, CARLA Python demonstration scripts, and documentation.",
+  "tags": [
+    "Scenario Generation",
+    "Trajectory & Scenario Creation, Annotation"
+  ],
+  "inputs": [
+    {
+      "name": "CARLA road map",
+      "format_type": "CARLA Town10HD_Opt or Town04_Opt",
+      "other_properties": {}
+    },
+    {
+      "name": "OpenSCENARIO scenario",
+      "format_type": "ASAM OpenSCENARIO 1.0 (.xosc)",
+      "other_properties": {}
+    },
+    {
+      "name": "ASAM OpenDRIVE",
+      "format_type": "ASAM OpenDRIVE (.xodr)",
+      "other_properties": {}
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Scenario",
+      "format_type": "ASAM OpenSCENARIO 1.0 (.xosc)",
+      "other_properties": {
+        "scenario_count": 5
+      }
+    },
+    {
+      "name": "ASAM OpenDRIVE",
+      "format_type": "ASAM OpenDRIVE (.xodr)",
+      "other_properties": {
+        "road_network_count": 3
+      }
+    }
+  ],
+  "execution_framework": [
+    "Python script"
+  ],
+  "operating_system": [
+    "Windows"
+  ],
+  "odd": "Urban and interurban roads",
+  "author": "Centro Zaragoza",
+  "readiness_level": "Early Prototype",
+  "release_date": "2026-12-16",
+  "version": "0.1.0",
+  "tool_marketplace": true,
+  "license_type": "PolyForm Noncommercial 1.0.0 (Python code); CC BY-NC-SA 4.0 (scenarios and documentation)",
+  "wp": [
+    "WP5"
+  ],
+  "task": [
+    "T5.2",
+    "T5.3"
+  ],
+  "link": "https://github.com/lllorente/synergies-cz-accident-scenarios",
+  "contact": [
+    "l.llorente@centro-zaragoza.com"
+  ],
+  "comments": "Contribution integrated into SYNERGIES D5.2 Scenario Generation Report, section 4.13. This release contains five predefined scenario examples.",
+  "image_uri": ""
+}
