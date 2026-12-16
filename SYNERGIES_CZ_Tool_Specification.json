@@ -3,7 +3,6 @@
   "tool_name": "Centro Zaragoza Accident Scenario Demonstrator",
   "description": "Package of five accident-based driving scenarios developed by Centro Zaragoza for SYNERGIES. It provides concrete ASAM OpenSCENARIO 1.0 scenarios, accompanying ASAM OpenDRIVE road networks, CARLA Python demonstration scripts, and documentation.",
   "tags": [
-    "Scenario Generation",
     "Trajectory & Scenario Creation, Annotation"
   ],
   "inputs": [
